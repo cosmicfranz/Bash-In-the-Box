@@ -12,8 +12,14 @@ bib.include string
 
 bib_unittest_tests=(
     ["contains"]=1
-    ["extract"]=0
     ["index"]=1
+    ["strstr_matching_1"]=1
+    ["strstr_matching_2"]=1
+    ["strstr_matching_3"]=1
+    ["strstr_matching_4"]=1
+    ["strstr_matching_5"]=1
+    ["strstr_non_matching_1"]=1
+    ["strstr_non_matching_2"]=1
 )
 
 
@@ -64,6 +70,126 @@ function test_contains() {
         -m "Test empty substring in empty string" \
         ok ${_func_status} \
         || _status=${BIB_E_TESTFAIL}
+
+    return ${_status}
+}
+
+
+function _test_strstr() {
+    local -i _status=${BIB_E_OK}
+    local -n _test_data="${1}"
+    local _arguments
+    local _substring
+    local _message
+    local -i _func_status
+    local _comparison_predicate="eq"
+    local _exit_code_predicate="ok"
+
+    printf -v _message "Test needle “%s” in haystack “%s” (flag before_needle = %s)" "${_test_data["needle"]}" "${_test_data["haystack"]}" "${__test_data["flag"]:-absent}"
+    _arguments="${_test_data["haystack"]}"
+    _arguments+=" ${_test_data["needle"]}"
+    [[ -v _test_data["flag"] ]] && _arguments+=" ${_test_data["flag"]}"
+
+    _substring="$(bib.string.strstr ${_arguments})"
+    _func_status=${?}
+
+    [[ -v _test_data["neq"] ]] && _comparison_predicate="neq"
+    [[ -v _test_data["nok"] ]] && _exit_code_predicate="nok"
+
+    bib.unittest.assert \
+        -m "${_message}" \
+        "${_comparison_predicate}" "${_test_data["expected"]}" "${_substring}" \
+        || _status=${BIB_E_TESTFAIL}
+
+    bib.unittest.assert \
+        -m "Test exit code" \
+        "${_exit_code_predicate}" ${_func_status} \
+        || _status=${BIB_E_TESTFAIL}
+
+    return ${_status}
+}
+
+
+function test_strstr_matching_1() {
+    local -A _data=(
+        ["haystack"]="usr/lib"
+        ["needle"]="/"
+        ["expected"]="/lib"
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_matching_2() {
+    local -A _data=(
+        ["haystack"]="usr/lib"
+        ["needle"]="/"
+        ["flag"]=${BIB_FALSE}
+        ["expected"]="/lib"
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_matching_3() {
+    local -A _data=(
+        ["haystack"]="usr/lib"
+        ["needle"]="/"
+        ["flag"]=${BIB_TRUE}
+        ["expected"]="usr"
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_matching_4() {
+    local -A _data=(
+        ["haystack"]="hello"
+        ["needle"]="hello"
+        ["flag"]=${BIB_FALSE}
+        ["expected"]="hello"
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_matching_5() {
+    local -A _data=(
+        ["haystack"]="hello"
+        ["needle"]="hello"
+        ["flag"]=${BIB_TRUE}
+        ["expected"]=""
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_non_matching_1() {
+    local -A _data=(
+        ["haystack"]="www.google.com"
+        ["needle"]="g%h"
+        ["expected"]=""
+        ["nok"]=${BIB_TRUE}
+    )
+
+    _test_strstr "_data"
+}
+
+
+function test_strstr_non_matching_2() {
+    local -A _data=(
+        ["haystack"]="www.google.com"
+        ["needle"]="comX"
+        ["expected"]=""
+        ["nok"]=${BIB_TRUE}
+    )
+
+    _test_strstr "_data"
 }
 
 
