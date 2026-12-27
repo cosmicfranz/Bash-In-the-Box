@@ -85,16 +85,43 @@ function bib.string.contains() {
 }
 
 #/**
-# * .
+# * Finds the first occurrence of a string.
 # *
+# * This function is heavily inspired by PHP’s strstr(): returns the part of
+# * HAYSTACK string starting with the NEEDLE substring.
 # *
+# * If BEFORE_NEEDLE is set to TRUE, the part of string before the first
+# * occurrence of NEEDLE is returned.
 # *
+# * Syntax: bib.string.strstr HAYSTACK NEEDLE [BEFORE_NEEDLE]
 # *
+# * @param HAYSTACK the string to scan
+# * @param NEEDLE the element to find
+# * @param BEFORE_NEEDLE if TRUE, the part of string before the first
+# *                      occurrence of NEEDLE is returned. Default: FALSE
+# * @return the portion of string if NEEDLE is found
 # *
-# *
+# * Exit codes:
+# * * BIB_E_OK if at least one occurrence of NEEDLE is found...
+# * * BIB_E_NOK otherwise
+# * * BIB_E_ARG if the wrong number of arguments is given
 # */
-function bib.string.extract() {
-    : ;
+function bib.string.strstr() {
+    local _haystack="${1}"
+    local _needle="${2}"
+    local -i _before_needle=${3:-${BIB_FALSE}}
+
+    [[ ${#} < 2 || -z "${_needle}" ]] && return ${BIB_E_ARG}
+    bib.string.contains "${_haystack}" "${_needle}" || return ${BIB_E_NOK}
+
+    if (( _before_needle ))
+    then
+        echo "${_haystack%%${_needle}*}"
+    else
+        printf "%s%s" "${_needle}" "${_haystack##*${_needle}}"
+    fi
+
+    return ${BIB_E_OK}
 }
 
 #/**
