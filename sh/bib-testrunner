@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ## Bash-In-the-Box (BItBox)
-## Copyright © 2026 Francesco Napoleoni
+## Copyright © 2026–2027 Francesco Napoleoni
 ##
 ## This file is part of “Bash-In-the-Box”.
 ##
@@ -188,7 +188,7 @@ function run_tests() {
 # */
 function help_message() {
     local _message="$(bib.title)\n"
-    _message+="Copyright © 2026 Francesco Napoleoni\n"
+    _message+="Copyright © 2026–2027 Francesco Napoleoni\n"
     _message+="
 Runs one or more unit tests.
 
