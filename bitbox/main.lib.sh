@@ -1,5 +1,5 @@
 ## Bash-In-the-Box (BItBox)
-## Copyright © 2026 Francesco Napoleoni
+## Copyright © 2026–2027 Francesco Napoleoni
 ##
 ## This file is part of “Bash-In-the-Box”.
 ##
@@ -77,13 +77,13 @@ readonly BIB_REL_MINOR=""
 # * * “beta[0-9]+” : when a new feature is (almost) complete and stable
 # * * “rc[0-9]+” : release candidate. API is stable, only bugfix are allowed
 # */
-readonly BIB_REL_TYPE="beta1"
+readonly BIB_REL_TYPE="rc1"
 
 
 #/**
 # * BItBox release date, formatted as YYYYMMDD.
 # */
-readonly BIB_REL_DATE="20260310"
+readonly BIB_REL_DATE="20261228"
 
 
 ## BOOLEAN CONSTANTS

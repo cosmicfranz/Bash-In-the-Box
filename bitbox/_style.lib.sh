@@ -1,5 +1,5 @@
 ## Bash-In-the-Box (BitBox)
-## Copyright © 2026 Francesco Napoleoni
+## Copyright © 2026–2027 Francesco Napoleoni
 ##
 ## This file is part of “Bash-In-the-Box”.
 ##
